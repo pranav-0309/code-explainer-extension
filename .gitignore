@@ -46,7 +46,7 @@ coverage/
 debug-test.mjs
 *.local
 
-# Lock files (optional - some prefer to keep)
-# package-lock.json
-# yarn.lock
-# pnpm-lock.yaml
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
