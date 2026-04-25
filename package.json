@@ -1,0 +1,159 @@
+{
+  "name": "code-explainer-vscode",
+  "version": "1.0.0",
+  "description": "Get instant, human-readable explanations for Python, JavaScript, and TypeScript code directly in your editor. Perfect for learning new codebases, understanding complex logic, or helping beginners.",
+  "author": "Developer",
+  "license": "MIT",
+  "repository": "https://github.com/developer/code-explainer-extension",
+  "publisher": "Developer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "code explanation",
+    "education",
+    "beginner",
+    "python",
+    "javascript",
+    "typescript"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:code-explainer.explainSelection",
+    "onCommand:code-explainer.clearExplanations",
+    "onCommand:code-explainer.toggleSidePanel",
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-explainer.explainSelection",
+        "title": "Explain Selection",
+        "category": "Code Explainer"
+      },
+      {
+        "command": "code-explainer.clearExplanations",
+        "title": "Clear Explanations",
+        "category": "Code Explainer"
+      },
+      {
+        "command": "code-explainer.toggleSidePanel",
+        "title": "Toggle Side Panel",
+        "category": "Code Explainer"
+      },
+      {
+        "command": "code-explainer.refreshExplanations",
+        "title": "Refresh Explanations",
+        "category": "Code Explainer"
+      },
+      {
+        "command": "code-explainer.toggleInlineMode",
+        "title": "Toggle Inline Mode",
+        "category": "Code Explainer"
+      },
+      {
+        "command": "code-explainer.showHelp",
+        "title": "Show Help",
+        "category": "Code Explainer"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "code-explainer.explainSelection",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "code-explainer.explainSelection",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "code-explainer.explainSelection",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        },
+        {
+          "command": "code-explainer.showHelp",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Explainer",
+      "properties": {
+        "codeExplainer.inlineEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable inline line-by-line explanations"
+        },
+        "codeExplainer.verbosity": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "detailed"
+          ],
+          "default": "detailed",
+          "description": "Verbosity level for explanations"
+        },
+        "codeExplainer.autoOpenPanel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically open side panel after explanation"
+        },
+        "codeExplainer.debugMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable debug mode for verbose logging and performance metrics"
+        }
+      }
+    },
+    "statusBarItems": [
+      {
+        "id": "code-explainer-status",
+        "alignment": "right",
+        "priority": 0,
+        "text": "$(info) Code Explainer",
+        "tooltip": "Code Explainer: Select code, press Ctrl+Shift+E to explain. Click to toggle panel."
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -p ./ -w",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.2",
+    "@babel/types": "^7.29.0",
+    "py-ast": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitest/coverage-v8": "^1.0.4",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "vsce": "^2.15.0"
+  }
+}
